@@ -1,0 +1,25 @@
+{
+  "name": "after-school-backend",
+  "version": "1.0.0",
+  "description": "",
+  "main": "server.js",
+  "scripts": {
+   "start": "node server.js",
+   "dev": "node --env-file=.env server.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/snaj01/after-school-backend.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/snaj01/after-school-backend/issues"
+  },
+  "homepage": "https://github.com/snaj01/after-school-backend#readme",
+  "dependencies": {
+    "express": "^5.3.0",
+    "mongodb": "^7.10.0"
+  }
+}
