@@ -119,6 +119,16 @@ app.get("/enrolment/:lessonid", async (req, res) => {
     }
 })
 
+// GET /teachers: returns all teachers with the ids of the lessons they teach
+app.get("/teachers", async (req, res) => {
+    try {
+        const teachers = await db.collection("teacher").find({}).toArray()
+        res.json(teachers)
+    } catch (err) {
+        res.status(500).json({ error: "Could not get teachers" })
+    }
+})
+
 const port = process.env.PORT || 3000
 
 client.connect().then(() => {
