@@ -71,6 +71,24 @@ app.put("/lessons/:id", async (req, res) => {
     }
 })
 
+// GET /search?q=...: finds lessons where topic, location, price or space contains the search text
+app.get("/search", async (req, res) => {
+    try {
+        const q = req.query.q || ""
+        const lessons = await db.collection("lesson").find({
+            $or: [
+                { topic: { $regex: q, $options: "i" } },
+                { location: { $regex: q, $options: "i" } },
+                { $expr: { $regexMatch: { input: { $toString: "$price" }, regex: q, options: "i" } } },
+                { $expr: { $regexMatch: { input: { $toString: "$space" }, regex: q, options: "i" } } }
+            ]
+        }).toArray()
+        res.json(lessons)
+    } catch (err) {
+        res.status(500).json({ error: "Search failed" })
+    }
+})
+
 const port = process.env.PORT || 3000
 
 client.connect().then(() => {
