@@ -1,5 +1,5 @@
 const express = require("express")
-const { MongoClient } = require("mongodb")
+const { MongoClient, ObjectId } = require("mongodb")
 const path = require("path")
 
 const app = express()
@@ -10,6 +10,9 @@ app.use((req, res, next) => {
     res.setHeader("Access-Control-Allow-Origin", "*")
     res.setHeader("Access-Control-Allow-Methods", "GET, POST, PUT, OPTIONS")
     res.setHeader("Access-Control-Allow-Headers", "Content-Type")
+    if (req.method === "OPTIONS") {
+        return res.sendStatus(200)
+    }
     next()
 })
 
@@ -38,6 +41,33 @@ app.get("/lessons", async (req, res) => {
         res.json(lessons)
     } catch (err) {
         res.status(500).json({ error: "Could not get lessons" })
+    }
+})
+
+// POST /orders: saves a new order to the "order" collection
+app.post("/orders", async (req, res) => {
+    try {
+        const order = req.body
+        const result = await db.collection("order").insertOne(order)
+        res.status(201).json({ message: "Order saved", id: result.insertedId })
+    } catch (err) {
+        res.status(500).json({ error: "Could not save order" })
+    }
+})
+
+// PUT /lessons/:id: updates any attribute of a lesson
+app.put("/lessons/:id", async (req, res) => {
+    try {
+        const result = await db.collection("lesson").updateOne(
+            { _id: new ObjectId(req.params.id) },
+            { $set: req.body }
+        )
+        if (result.matchedCount === 0) {
+            return res.status(404).json({ error: "Lesson not found" })
+        }
+        res.json({ message: "Lesson updated" })
+    } catch (err) {
+        res.status(500).json({ error: "Could not update lesson" })
     }
 })
 
