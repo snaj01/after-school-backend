@@ -89,6 +89,25 @@ app.get("/search", async (req, res) => {
     }
 })
 
+// GET /enrolment/:lessonid: returns how many spaces have been bought for a lesson
+app.get("/enrolment/:lessonid", async (req, res) => {
+    try {
+        const lessonId = req.params.lessonid
+        const orders = await db.collection("order").find({ lessonIDs: lessonId }).toArray()
+
+        let enrolment = 0
+        orders.forEach(order => {
+            order.lessonIDs.forEach(id => {
+                if (id === lessonId) enrolment++
+            })
+        })
+
+        res.json({ lessonId: lessonId, enrolment: enrolment })
+    } catch (err) {
+        res.status(500).json({ error: "Could not get enrolment" })
+    }
+})
+
 const port = process.env.PORT || 3000
 
 client.connect().then(() => {
