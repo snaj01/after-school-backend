@@ -47,8 +47,19 @@ app.get("/lessons", async (req, res) => {
 // POST /orders: saves a new order to the "order" collection
 app.post("/orders", async (req, res) => {
     try {
-        const order = req.body
-        const result = await db.collection("order").insertOne(order)
+        const { name, phone, lessonIDs, spaces } = req.body
+
+        if (!name || !/^[A-Za-z ]+$/.test(name)) {
+            return res.status(400).json({ error: "Name must be letters only" })
+        }
+        if (!phone || !/^[0-9]+$/.test(phone)) {
+            return res.status(400).json({ error: "Phone must be numbers only" })
+        }
+        if (!Array.isArray(lessonIDs) || lessonIDs.length === 0 || !spaces) {
+            return res.status(400).json({ error: "Order must include lessonIDs and spaces" })
+        }
+
+        const result = await db.collection("order").insertOne({ name, phone, lessonIDs, spaces })
         res.status(201).json({ message: "Order saved", id: result.insertedId })
     } catch (err) {
         res.status(500).json({ error: "Could not save order" })
