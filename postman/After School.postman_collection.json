@@ -1,0 +1,157 @@
+{
+  "info": {
+    "_postman_id": "32e76ae6-d6b5-4a4a-aeee-6c681ec76818",
+    "name": "After School",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "60849055",
+    "_collection_link": "https://go.postman.co/collection/60849055-32e76ae6-d6b5-4a4a-aeee-6c681ec76818?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "GET lessons",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://m00768217-after-school.onrender.com/lessons",
+          "protocol": "https",
+          "host": [
+            "m00768217-after-school",
+            "onrender",
+            "com"
+          ],
+          "path": [
+            "lessons"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "POST order",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Test User\",\n  \"phone\": \"07123456789\",\n  \"lessonIDs\": [\"6b1b2f9d7b9b2fa644cda431\"],\n  \"spaces\": 1\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://m00768217-after-school.onrender.com/orders",
+          "protocol": "https",
+          "host": [
+            "m00768217-after-school",
+            "onrender",
+            "com"
+          ],
+          "path": [
+            "orders"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "PUT lesson",
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{ \"space\": 5 }",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://m00768217-after-school.onrender.com/lessons/6b1b2f9d7b9b2fa644cda431",
+          "protocol": "https",
+          "host": [
+            "m00768217-after-school",
+            "onrender",
+            "com"
+          ],
+          "path": [
+            "lessons",
+            "6b1b2f9d7b9b2fa644cda431"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "GET search",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://m00768217-after-school.onrender.com/search?q=hen",
+          "protocol": "https",
+          "host": [
+            "m00768217-after-school",
+            "onrender",
+            "com"
+          ],
+          "path": [
+            "search"
+          ],
+          "query": [
+            {
+              "key": "q",
+              "value": "hen"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "GET enrolment",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://m00768217-after-school.onrender.com/enrolment/6b1b2f9d7b9b2fa644cda435",
+          "protocol": "https",
+          "host": [
+            "m00768217-after-school",
+            "onrender",
+            "com"
+          ],
+          "path": [
+            "enrolment",
+            "6b1b2f9d7b9b2fa644cda435"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "GET teachers",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://m00768217-after-school.onrender.com/teachers",
+          "protocol": "https",
+          "host": [
+            "m00768217-after-school",
+            "onrender",
+            "com"
+          ],
+          "path": [
+            "teachers"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}
