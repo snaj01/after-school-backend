@@ -1,0 +1,46 @@
+[{
+  "_id": {
+    "$oid": "6b1f15207b9b2fa644cda452"
+  },
+  "firstName": "Sherine",
+  "lastName": "Najmi",
+  "lessonIDs": [
+    "6b1b2f9d7b9b2fa644cda431",
+    "6b1b2f9d7b9b2fa644cda433",
+    "6b1b2f9d7b9b2fa644cda436"
+  ]
+},
+{
+  "_id": {
+    "$oid": "6b1f15207b9b2fa644cda453"
+  },
+  "firstName": "Ilham",
+  "lastName": "Mohammed",
+  "lessonIDs": [
+    "6b1b2f9d7b9b2fa644cda432",
+    "6b1b2f9d7b9b2fa644cda439"
+  ]
+},
+{
+  "_id": {
+    "$oid": "6b1f15207b9b2fa644cda454"
+  },
+  "firstName": "Nathalie",
+  "lastName": "Gereis",
+  "lessonIDs": [
+    "6b1b2f9d7b9b2fa644cda434",
+    "6b1b2f9d7b9b2fa644cda435"
+  ]
+},
+{
+  "_id": {
+    "$oid": "6b1f15207b9b2fa644cda455"
+  },
+  "firstName": "John",
+  "lastName": "Doe",
+  "lessonIDs": [
+    "6b1b2f9d7b9b2fa644cda437",
+    "6b1b2f9d7b9b2fa644cda438",
+    "6b1b2f9d7b9b2fa644cda43a"
+  ]
+}]
