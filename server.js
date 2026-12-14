@@ -16,7 +16,7 @@ app.use((req, res, next) => {
     next()
 })
 
-// Logger middleware: // logs the time, method and URL of every request so I can see them in Render
+// Logger middleware: logs the time, method and URL on render
 app.use((req, res, next) => {
     console.log(new Date().toISOString() + " " + req.method + " " + req.url)
     next()
@@ -25,7 +25,7 @@ app.use((req, res, next) => {
 // Static file middleware: returns lesson images
 app.use("/images", express.static(path.join(__dirname, "images")))
 
-// If the image wasn't found above, send an error message
+// send an error message if no image
 app.use("/images", (req, res) => {
     res.status(404).json({ error: "Image not found" })
 })
@@ -34,7 +34,7 @@ app.use("/images", (req, res) => {
 const client = new MongoClient(process.env.MONGODB_URI)
 let db
 
-// GET /lessons: returns all lessons as JSON
+// GET /lessons: all lessons as JSON
 app.get("/lessons", async (req, res) => {
     try {
         const lessons = await db.collection("lesson").find({}).toArray()
@@ -44,7 +44,7 @@ app.get("/lessons", async (req, res) => {
     }
 })
 
-// POST /orders: saves a new order to the "order" collection
+// POST /orders: saves a new order 
 app.post("/orders", async (req, res) => {
     try {
         const { name, phone, lessonIDs, spaces } = req.body
@@ -66,7 +66,7 @@ app.post("/orders", async (req, res) => {
     }
 })
 
-// PUT /lessons/:id: updates any attribute of a lesson
+// PUT /lessons/:id: updates lesson
 app.put("/lessons/:id", async (req, res) => {
     try {
         const result = await db.collection("lesson").updateOne(
@@ -82,7 +82,7 @@ app.put("/lessons/:id", async (req, res) => {
     }
 })
 
-// GET /search?q=...: finds lessons where topic, location, price or space contains the search text
+// GET /search?q=...: finds lessons 
 app.get("/search", async (req, res) => {
     try {
         const q = req.query.q || ""
@@ -100,7 +100,7 @@ app.get("/search", async (req, res) => {
     }
 })
 
-// GET /enrolment/:lessonid: returns how many spaces have been bought for a lesson
+// GET /enrolment/:lessonid: how many lessons have been bought
 app.get("/enrolment/:lessonid", async (req, res) => {
     try {
         const lessonId = req.params.lessonid
@@ -119,7 +119,7 @@ app.get("/enrolment/:lessonid", async (req, res) => {
     }
 })
 
-// GET /teachers: returns all teachers with the ids of the lessons they teach
+// GET /teachers: teachers and their lessons id 
 app.get("/teachers", async (req, res) => {
     try {
         const teachers = await db.collection("teacher").find({}).toArray()
